@@ -22,16 +22,6 @@ Thanks for downloading our PicoUnits repository `▽`ʃ♡
 ![Coverage](https://img.shields.io/badge/coverage-80%25-E14F4C?style=flat-square)
 [![PyPI Downloads](https://img.shields.io/pepy/dt/picounits?label=downloads\&style=flat-square\&color=006D77)](https://pepy.tech/projects/picounits)
 
-<table>
-  <tr>
-    <td>
-      <img src="./media/01_examples/test.png">
-    </td>
-    <td>
-      <img src="./media/01_examples/parser_example.gif">
-    </td>
-  </tr>
-</table>
 
 ### Installation 
  
