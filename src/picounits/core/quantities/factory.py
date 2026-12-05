@@ -118,6 +118,15 @@ class Factory:
                     primary,
                     secondary
                 )
+                
+                print(
+                    result.unit,
+                    q1.unit,
+                    q2.unit,
+                    operation,
+                    primary,
+                    secondary
+                )
 
                 return result
 
@@ -142,6 +151,7 @@ class Factory:
 
         # Formats the operator and prints the node
         op_str = "[Base Unit]"
+
         if node.operation:
             op_str = f"[{node.argumentA} {node.operation} {node.argumentB}]"
 

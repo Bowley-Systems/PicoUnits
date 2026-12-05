@@ -17,6 +17,7 @@ disable =
     R0903,                      # too-few-public-methods - Too few public methods (<2)
     R0904,                      # too-many-public-methods - Too many public methods (>20)
     R0912,                      # too-many-branches - Too many branches (>12)
+    E0611,                      # No-name-in-module
 
 
 [MASTER]

@@ -14,7 +14,7 @@ GENERATE_DESCRIPTION = "Generate a ready-to-use .picounits file with SI metric s
 # Default configuration file structure
 DEFAULT_CONFIG = (
 """
-# ==============================================================
+# ================================================================
 # PicoUnits project configuration
 #
 # Drop this file or run `picounits generate` in your project root.
@@ -23,7 +23,7 @@ DEFAULT_CONFIG = (
 #   PicoUnits uses a fixed set of fundamental dimensions.
 #   Dimensions cannot be added or removed, but their symbols and
 #   ordering may be customized.
-# ==============================================================
+# ================================================================
 
 [version]
 format: 0.1.0
@@ -53,6 +53,8 @@ DIMENSIONLESS: 7
 [numerical]
 # Limits for numeric representation.
 significant_figures: 3
+
+# ================================================================
 """.lstrip()
 )
 

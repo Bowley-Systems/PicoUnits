@@ -120,6 +120,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### [1.1.2-1.1.4] - 2026-11-01
 
+#### Fixed
+- Added extra `=` for `.picounits` files as formatting fix.
+
 #### Documentation
 - Cleaning via using consistent formatting across modules.
 - Updated contributors to reflex required vs personal tooling.
