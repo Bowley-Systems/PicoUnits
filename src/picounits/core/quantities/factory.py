@@ -118,15 +118,6 @@ class Factory:
                     primary,
                     secondary
                 )
-                
-                print(
-                    result.unit,
-                    q1.unit,
-                    q2.unit,
-                    operation,
-                    primary,
-                    secondary
-                )
 
                 return result
 
