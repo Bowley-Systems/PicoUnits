@@ -1,3 +1,5 @@
+# pyproject.toml
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
@@ -13,10 +15,10 @@ license = { file = "LICENSE" }
 keywords = ["units", "si", "minimal", "physics", "error-checking"]
 
 authors = [
-  { name = "William Bowley", email = "wgrantbowley@gmail.com" },
+  { name = "William Bowley", email = "wgrantbowley@gmail.com" }
 ]
 maintainers = [
-  { name = "William Bowley", email = "wgrantbowley@gmail.com" },
+  { name = "William Bowley", email = "wgrantbowley@gmail.com" }
 ]
 
 dependencies = ["numpy"]

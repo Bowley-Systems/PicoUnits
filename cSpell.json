@@ -36,6 +36,8 @@
     "dataclasses",
     "deci",
     "deka",
+    "Dimensionalise",
+    "dimensionalization",
     "dunder",
     "edgecolors",
     "facecolors",
@@ -88,6 +90,7 @@
     "pylint",
     "pylintrc",
     "pypa",
+    "pyproject",
     "pypi",
     "Ralston",
     "SBOA323A",
@@ -119,8 +122,6 @@
     "ZEPTO",
     "ZETTA",
     "zlabel",
-    "zlim",
-    "Dimensionalise",
-    "dimensionalization"
+    "zlim"
   ]
 }

@@ -1,6 +1,6 @@
 # pylint: skip-file
-# Note: Testing for string representation should be added.
-""" Filename: dimensional_algebra.py """
+
+""" Filename: test_dimensional_algebra.py """
 
 import unittest
 from picounits.core.dimensions import Dimension, FBase

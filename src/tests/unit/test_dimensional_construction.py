@@ -1,6 +1,6 @@
 # pylint: skip-file
 # Note: Testing for string representation should be added.
-""" Filename: dimensional_construction.py """
+""" Filename: test_dimensional_construction.py """
 
 import unittest
 from picounits.core.dimensions import Dimension, FBase, SUPERSCRIPT_MAP

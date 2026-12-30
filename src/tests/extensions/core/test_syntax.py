@@ -1,5 +1,5 @@
 # pylint: skip-file
-""" Filename: syntax.py """
+""" Filename: test_syntax.py """
 
 import unittest
 

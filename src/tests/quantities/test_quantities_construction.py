@@ -1,5 +1,5 @@
 # pylint: skip-file
-""" Filename: qualities_construction.py """
+""" Filename: test_qualities_construction.py """
 
 import unittest
 from picounits import MILLI, KILO, LENGTH, TIME, MASS

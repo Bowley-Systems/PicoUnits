@@ -120,11 +120,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### [1.1.2-1.1.4] - 2026-11-01
 
+### Added
+- New testing suite abstraction with automatic lookup.
+- `__init__.py` added to test folders & main route `src/tests`
+
+### Changed
+- Renamed all tests files to `test_` for new testing suite.
+
 #### Fixed
 - Added extra `=` for `.picounits` files as formatting fix.
 
 #### Documentation
 - Cleaning via using consistent formatting across modules.
-- Updated contributors to reflex required vs personal tooling.
+- Merged contributors into `docs/README.md` and removed personal tooling.
 
 ---
