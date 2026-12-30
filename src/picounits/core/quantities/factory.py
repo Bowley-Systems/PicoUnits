@@ -107,7 +107,6 @@ class Factory:
             def wrapper(q1: Packet, q2: Packet) -> Packet:
                 # Extracts the pre-operation state from metadata
                 primary, secondary = q1.meta, q2.meta
-
                 # Runs the wrapped function & applies state
                 result = func(q1, q2)
                 result.meta = PacketNode(
@@ -162,6 +161,7 @@ class Operation(Enum):
     DIVIDED         = "/"
     MULTIPLICATION  = "*"
     POWER           = "^"
+    UNION           = "U"
 
     def __repr__(self) -> str: return self.value
     def __str__(self) -> str: return self.value

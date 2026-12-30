@@ -45,7 +45,7 @@ __all__ = [
     "q",
     "expects",
     "inject_unit_frame",
-    "ResolveDerived"
+    "resolve_derived",
     
     # Scales
     "GIGA", "giga",

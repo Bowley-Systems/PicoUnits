@@ -22,6 +22,31 @@ Thanks for downloading our PicoUnits repository `▽`ʃ♡
 ![Coverage](https://img.shields.io/badge/coverage-80%25-E14F4C?style=flat-square)
 [![PyPI Downloads](https://img.shields.io/pepy/dt/picounits?label=downloads\&style=flat-square\&color=006D77)](https://pepy.tech/projects/picounits)
 
+A Dimensional Runtime For Python
+
+<!-- Thanks the dudes at python-pendulum for the code-block idea -->
+
+```python
+>>> from picounits import *
+
+>>> 100 * MASS
+100.0 (kg)
+
+# Standard Dimensional Analysis
+>>> initial = 10 * (LENGTH / TIME)
+>>> acceleration = 10 * (LENGTH / TIME ** 2)
+>>> distance = initial * (10 * TIME) + 1/2 * acceleration * (10 * TIME) **2
+>>> distance
+600.0 (m)
+
+# Symbolic Operation Tracing
+>>> distance.info()
+Unit: m [m U m]
+├── Unit: m [m·s⁻¹ * s]
+└── Unit: m [m·s⁻² * s²]
+    ├── Unit: m·s⁻² [m·s⁻² * ∅]
+    └── Unit: s² [s ^ ∅]
+```
 
 ### Installation 
  
