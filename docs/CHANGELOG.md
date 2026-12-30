@@ -121,7 +121,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### [1.1.2-1.1.4] - 2026-11-01
 
 ### Added
-- Union operation for dimensional tracing `.info` 
+- Union operation for dimensional tracing `.info`.
+- Union operation added to `sub/add` & `mod` branches.
 - New testing suite abstraction with automatic lookup.
 - `__init__.py` added to test folders & main route `src/tests`
 
@@ -132,6 +133,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added extra `=` for `.picounits` files as formatting fix.
 
 #### Documentation
+- Updated readme to be more self-exploratory.
 - Cleaning via using consistent formatting across modules.
 - Merged contributors into `docs/README.md` and removed personal tooling.
 
