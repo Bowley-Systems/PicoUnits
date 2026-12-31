@@ -124,7 +124,7 @@ fill_factor: 0.7  (∅)
 ```py
 >>> from picounits import Parser
 
->>> parameters = Parser.open("introduction.uiv", "introduction.ut")
+>>> parameters = Parser.open("introduction.uiv")
 >>> parameters.info()
 introduction:.
 ├── version
