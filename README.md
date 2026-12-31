@@ -48,6 +48,8 @@ Unit: m [m U m]
     └── Unit: s² [s ^ ∅]
 ```
 
+---
+
 ### What is a Unit Frame?
 
 A unit frame defines the dimensional system used by an application.
@@ -71,8 +73,6 @@ Hence, any semantic representation can be used.
 
 However, PicoUnits operates on a fixed set of fundamental dimensions and prefixes. <br>
 See the [`.picounits`](https://github.com/Bowley-Systems/PicoUnits/blob/main/.picounits) file for implementation details.
-
----
 
 ### What are `.ut` and `.uiv`?
 
