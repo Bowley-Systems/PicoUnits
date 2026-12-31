@@ -72,7 +72,8 @@ The dimensional environment is independent of the notation used to represent it.
 Hence, any semantic representation can be used. 
 
 However, PicoUnits operates on a fixed set of fundamental dimensions and prefixes. <br>
-See the [`.picounits`](https://github.com/Bowley-Systems/PicoUnits/blob/main/.picounits) file for implementation details.
+
+See [`.picounits`](https://github.com/Bowley-Systems/PicoUnits/blob/main/.picounits) for implementation details.
 
 ---
 
@@ -146,7 +147,7 @@ introduction:.
 
 <br>
 
-See [`UnitValues`](https://github.com/Bowley-Systems/UnitValues) for overview and language specification.
+See [`UnitValues`](https://github.com/Bowley-Systems/UnitValues) for language specification.
 
 ---
 
