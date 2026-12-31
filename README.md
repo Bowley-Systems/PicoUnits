@@ -68,7 +68,7 @@ luminosity: cd
 dimensionless: ∅
 ```
 
-The dimensional environment is independent of the notation used to represent it. 
+The dimensional environment is independent of the notation used to represent it. <br>
 Hence, any semantic representation can be used. 
 
 However, PicoUnits operates on a fixed set of fundamental dimensions and prefixes. <br>
