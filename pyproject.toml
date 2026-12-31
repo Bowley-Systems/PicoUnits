@@ -7,7 +7,7 @@ build-backend = "hatchling.build"
 [project]
 name = "PicoUnits"
 version = "1.1.4"
-description = "A dimensional runtime for numerical Python."
+description = "A Dimensional Runtime For Python With Provenance."
 
 readme = "README.md"
 requires-python = ">=3.10"

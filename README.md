@@ -22,7 +22,7 @@ Thanks for downloading our PicoUnits repository `▽`ʃ♡
 ![Coverage](https://img.shields.io/badge/coverage-80%25-E14F4C?style=flat-square)
 [![PyPI Downloads](https://img.shields.io/pepy/dt/picounits?label=downloads\&style=flat-square\&color=006D77)](https://pepy.tech/projects/picounits)
 
-A Dimensional Runtime For Python. 
+A dimensional runtime for Python with provenance, and a `.uiv` DSL whose files import as typed quantities.
 
 <!-- Thanks to the dudes at python-pendulum for the code-block idea -->
 
