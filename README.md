@@ -101,6 +101,26 @@ inlet_pressure: 101 k(p)  # 101 kPa using the defined unit p
 
 <br>
 
+```
+[version]
+format: 0.1.2
+
+[circuit]
+# The current represented as a complex number
+current_phasor: 10+1j (A)
+
+current_range: [0, 3] (A)
+voltage_range: [5, 12, 24] k(kg*m^2*s^-3*A^-1)      # Voltage
+magnet_grade: [0.836, 1.10] M(A/m), (kg*s^-2*A^-1)  # H, B fields
+
+[coil]
+axial_length: 50 m(m)
+outer_radius: 17.5 m(m)
+inner_radius: 6.25 m(m)
+wire_diameter: 1.25 m(m)
+fill_factor: 0.7  (∅)
+```
+
 ```py
 >>> from picounits import Parser
 
