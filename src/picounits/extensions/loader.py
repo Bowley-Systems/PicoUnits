@@ -8,7 +8,10 @@ Description:
 
 from __future__ import annotations
 
+from math import ceil
 from typing import Any
+from textwrap import wrap
+from shutil import get_terminal_size
 from dataclasses import dataclass
 
 from picounits.utilities.errors import AttributeNotFound, InjectionError
@@ -21,16 +24,17 @@ class LoaderContext:
     in_last: bool = False
     inline: int = 4
     depth: int = 4
+    columns: int = 80
 
     def next_level(self) -> LoaderContext:
         """ Creates context for the next level of nesting """
         new_indent = self.indent + ("    " if self.in_last else "│   ")
 
-        return LoaderContext(new_indent, True, self.inline, self.depth-1)
+        return LoaderContext(new_indent, True, self.inline, self.depth-1, self.columns)
 
     def with_last(self, is_last: bool) -> LoaderContext:
         """ Creates context with updated last flag """
-        return LoaderContext(self.indent, is_last, self.inline, self.depth)
+        return LoaderContext(self.indent, is_last, self.inline, self.depth, self.columns)
 
     def connector(self) -> str:
         """ Returns the tree connector character """
@@ -59,7 +63,8 @@ class Loader:
         """ Recursively prints the structure of the loader as a tree. """
         if context is None:
             # Initialize context if not provided
-            context = LoaderContext(inline=inline, depth=depth)
+            columns = int(ceil(1/2 * get_terminal_size().columns))
+            context = LoaderContext(inline=inline, depth=depth, columns=columns)
 
         if self.lx_name is not None:
             # Use class name if available
@@ -101,17 +106,22 @@ class Loader:
             self._print_collection(key, value, context)
             return
 
-        if not isinstance(value, str) and hasattr(value, "__len__"):
-            if len(value) > 1:
+        if hasattr(value, "__len__"):
+            if not isinstance(value, str) and len(value) > 1:
                 # Prints non-strings with more than one entry as a collection
                 self._print_collection(key, value, context)
+                return
+
+            if isinstance(value, str) and len(value) > context.columns:
+                # Prints a large strings across multiple rows.
+                self._print_across_rows(value, context)
                 return
 
         leaf_connector = context.connector()
         print(f"{context.indent}{leaf_connector}{key}: {value}")
 
     def _print_collection(self, key: str, collection, context: LoaderContext) -> None:
-        """Prints a collection (list or tuple) with proper formatting."""
+        """ Prints a collection (list or tuple) with proper formatting. """
         leaf_connector = context.connector()
 
         # Print array in-line if within limit
@@ -128,6 +138,17 @@ class Loader:
             print(f"{child_indent.indent}{item_connector}{item}")
 
         print(f"{child_indent.indent}]")
+
+    def _print_across_rows(self, string: str, context: LoaderContext) -> None:
+        """ Prints a large string across multiple rows """
+        leaf_connector = context.connector()
+
+        # First line gets the connector & line spaces
+        lines = wrap(string, width=context.columns)
+
+        print(f"{context.indent}{leaf_connector}{lines[0]}")
+        for line in lines[1:]:
+            print(f"{context.indent}{len(leaf_connector) * " "}{line}")
 
     def _set_path(self, path_items: Any, value: Any) -> None:
         """ Loads values via attribute injection """

@@ -123,9 +123,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Union operation for dimensional tracing `.info`.
 - Union operation added to `sub/add` & `mod` branches.
-- Depth Truncation after 4 deep with `[Truncated: Max Depth]`
+- Depth Truncation after 4 deep with `[Truncated: Max Depth]`.
+- Dynamic loader prints strings based on terminal size.
 - New testing suite abstraction with automatic lookup.
-- `__init__.py` added to test folders & main route `src/tests`
+- `__init__.py` added to test folders & main route `src/tests`.
 
 ### Changed
 - Renamed all tests files to `test_` for new testing suite.
