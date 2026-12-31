@@ -22,8 +22,7 @@ Thanks for downloading our PicoUnits repository `▽`ʃ♡
 ![Coverage](https://img.shields.io/badge/coverage-80%25-E14F4C?style=flat-square)
 [![PyPI Downloads](https://img.shields.io/pepy/dt/picounits?label=downloads\&style=flat-square\&color=006D77)](https://pepy.tech/projects/picounits)
 
-A dimensional runtime for Python with provenance, <br> 
-and a `.uiv` DSL whose files import as typed quantities.
+A dimensional runtime for Python with provenance and a typed DSL.
 
 <!-- Thanks to the dudes at python-pendulum for the code-block idea -->
 
@@ -48,6 +47,59 @@ Unit: m [m U m]
     ├── Unit: m·s⁻² [m·s⁻² * ∅]
     └── Unit: s² [s ^ ∅]
 ```
+
+### What is a Unit Frame?
+
+A unit frame defines the dimensional system used by an application.
+
+For example:
+ 
+```text
+[symbols]
+time: s
+length: m
+mass: kg
+current: A
+temperature: K
+amount: mol
+luminosity: cd
+dimensionless: ∅
+```
+
+The dimensional environment is independent of the notation used to represent it. 
+Hence, any semantic representation can be used. 
+
+However, PicoUnits operates on a fixed set of fundamental dimensions and prefixes. <br>
+See the [`.picounits`](https://github.com/Bowley-Systems/PicoUnits/blob/main/.picounits) file for implementation details.
+
+---
+
+### What are `.ut` and `.uiv`?
+
+Both are dimensionally aware formats: `.ut` defines custom units, while `.uiv` encodes quantities as:
+
+```
+attribute: value prefix(unit)
+```
+
+<br>
+
+`.ut` defines the custom units for your unit system:
+```
+[units]
+p: kg*m^-1*s^-2                # Defines the unit for pressure (Pascal)
+```
+
+`.uiv` defines the quantities within your unit system:
+
+```
+[model]
+inlet_pressure: 101 k(p)  # 101 kPa using the defined unit p
+```
+
+<br>
+
+See [`UnitValues`](https://github.com/Bowley-Systems/UnitValues) for overview and language specification.
 
 ### Installation 
  
