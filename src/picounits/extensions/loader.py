@@ -18,17 +18,19 @@ from picounits.utilities.errors import AttributeNotFound, InjectionError
 class LoaderContext:
     """ Stores the context of the loader structure """
     indent: str = ""
-    in_last: bool = True
+    in_last: bool = False
     inline: int = 4
+    depth: int = 4
 
     def next_level(self) -> LoaderContext:
         """ Creates context for the next level of nesting """
         new_indent = self.indent + ("    " if self.in_last else "│   ")
-        return LoaderContext(new_indent, True, self.inline)
+
+        return LoaderContext(new_indent, True, self.inline, self.depth-1)
 
     def with_last(self, is_last: bool) -> LoaderContext:
         """ Creates context with updated last flag """
-        return LoaderContext(self.indent, is_last, self.inline)
+        return LoaderContext(self.indent, is_last, self.inline, self.depth)
 
     def connector(self) -> str:
         """ Returns the tree connector character """
@@ -49,6 +51,7 @@ class Loader:
     def info(
         self,
         name: str = "root",
+        depth: int = 4,
         inline: int = 4,
         context: LoaderContext = None,
         is_root: bool = True
@@ -56,7 +59,7 @@ class Loader:
         """ Recursively prints the structure of the loader as a tree. """
         if context is None:
             # Initialize context if not provided
-            context = LoaderContext(inline=inline)
+            context = LoaderContext(inline=inline, depth=depth)
 
         if self.lx_name is not None:
             # Use class name if available
@@ -83,6 +86,11 @@ class Loader:
 
     def _print_child(self, key: str, value, context: LoaderContext) -> None:
         """ Prints a child node based on its type. """ 
+        if context.depth < 1:
+            # Returns to not exceed subfolder depth
+            print(f"{context.indent}[Truncated: Max Depth]")
+            return
+
         if isinstance(value, self.__class__):
             # Recursively print nested object
             value.info(key, inline=context.inline, context=context, is_root=False)
