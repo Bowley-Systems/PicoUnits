@@ -74,6 +74,8 @@ Hence, any semantic representation can be used.
 However, PicoUnits operates on a fixed set of fundamental dimensions and prefixes. <br>
 See the [`.picounits`](https://github.com/Bowley-Systems/PicoUnits/blob/main/.picounits) file for implementation details.
 
+---
+
 ### What are `.ut` and `.uiv`?
 
 Both are dimensionally aware formats: `.ut` defines custom units, while `.uiv` encodes quantities as:
