@@ -8,6 +8,3 @@
 *.fdb_latexmk
 *.fls
 *.gz
-
-# Ignore folders
-/development
