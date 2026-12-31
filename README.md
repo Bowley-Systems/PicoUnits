@@ -99,6 +99,8 @@ p: kg*m^-1*s^-2                # Defines the unit for pressure (Pascal)
 inlet_pressure: 101 k(p)  # 101 kPa using the defined unit p
 ```
 
+<br>
+
 ```py
 >>> from picounits import Parser
 
