@@ -2,8 +2,9 @@
 """ 
 Filename: introduction.py
 
-Introduces the mechanics of picounits via a few examples
-[Assumes: base dimensions are SI metric for (notation)]
+Description:
+    Introduces the mechanics of picounits via a few examples
+    [Assumes: base dimensions are SI metric for (notation)]
 """
 
 def next_step(title: str, first: bool = False):

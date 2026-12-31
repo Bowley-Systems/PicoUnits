@@ -1,12 +1,5 @@
 # pylint: disable=line-too-long
-"""
-Filename: cli.py
-
-Description:
-    Simple command line tool to generate the 
-    '.picounits' automatically to working
-    directories.
-"""
+""" Filename: cli.py """
 
 from __future__ import annotations
 

@@ -1,10 +1,4 @@
-"""
-Filename: complex.py
-
-Description:
-    Defines the Complex Packet Class which is
-    comprised of a Value, Unit and prefixScale.
-"""
+""" Filename: complex.py """
 
 from __future__ import annotations
 

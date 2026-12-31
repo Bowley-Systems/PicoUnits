@@ -1,1 +1,2 @@
-# picounits/py.typed
+# pylint: skip-file
+""" src/picounits/py.typed """

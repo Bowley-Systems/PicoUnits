@@ -1,1 +1,2 @@
-# src/tests/qualities/__init__.py
+# pylint: skip-file
+""" src/tests/qualities/__init__.py """

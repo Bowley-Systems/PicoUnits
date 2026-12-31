@@ -1,2 +1,2 @@
 # pylint: skip-file
-# picounits/extensions/utilities/__init__.py
+""" src/picounits/extensions/utilities/__init__.py """

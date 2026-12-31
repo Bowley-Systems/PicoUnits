@@ -1,5 +1,5 @@
 # pylint: skip-file
-# picounits\configuration\picounits.py
+""" Filename: picounits.py """
 
 
 # PicoUnits Descriptions

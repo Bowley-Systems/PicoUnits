@@ -137,6 +137,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### Documentation
 - Updated readme to be more self-exploratory.
 - Cleaning via using consistent formatting across modules.
+- Removed description from some python files as they are self-exploratory.
 - Merged contributors into `docs/README.md` and removed personal tooling.
 
 ---

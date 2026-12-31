@@ -1,1 +1,2 @@
-# src/tests/extensions/core/__init__.py
+# pylint: skip-file
+""" src/tests/extensions/core/__init__.py """

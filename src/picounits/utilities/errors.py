@@ -1,11 +1,5 @@
 # pylint: disable=line-too-long
-"""
-Filename: errors.py
-
-Description:
-    Defines the runtime/parser errors classes 
-    to ensure descriptive error messages.
-"""
+""" Filename: errors.py """
 
 from abc import ABC, abstractmethod
 from typing import Any

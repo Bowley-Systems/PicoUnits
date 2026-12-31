@@ -161,7 +161,7 @@ class Operation(Enum):
     DIVIDED         = "/"
     MULTIPLICATION  = "*"
     POWER           = "^"
-    UNION           = "U"
+    UNION           = "u"
 
     def __repr__(self) -> str: return self.value
     def __str__(self) -> str: return self.value
