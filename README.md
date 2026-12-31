@@ -108,8 +108,7 @@ inlet_pressure: 101 k(p)  # 101 kPa using the defined unit p
 >>> parameters.info()
 introduction:.
 ├── version
-│   ├── format: 0.1.2
-│   └── notes: Example usage of .uiv without .ut for introduction.py
+│   └── format: 0.1.2
 ├── circuit
 │   ├── current_phasor: 10.000+1.000j (A)
 │   ├── current_range: [0. 3.] (A)
