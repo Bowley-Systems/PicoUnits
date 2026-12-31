@@ -135,7 +135,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added extra `=` for `.picounits` files as formatting fix.
 
 #### Documentation
-- Updated readme to be more self-exploratory.
+- Updated readme to be more self-exploratory using codeblocks.
 - Cleaning via using consistent formatting across modules.
 - Removed description from some python files as they are self-exploratory.
 - Merged contributors into `docs/README.md` and removed personal tooling.
