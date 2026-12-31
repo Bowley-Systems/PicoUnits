@@ -3,13 +3,13 @@
 #d92c2aff -> bold, warm crimson-red 
 
 Thanks for downloading our PicoUnits repository `▽`ʃ♡
-- William Bowley (2026/11/01)
+- William Bowley (2027/01/01)
 -->
 
 <p align="center">
   <img 
     src="https://raw.githubusercontent.com/Bowley-Systems/PicoUnits/refs/heads/main/media/logo.png" 
-    alt="Logo" 
+    alt="PicoUnits" 
     width="700"
   >
 </p>
@@ -41,7 +41,7 @@ A dimensional runtime for Python with provenance and a typed DSL.
 
 # Symbolic Operation Tracing
 >>> distance.info()
-Unit: m [m U m]
+Unit: m [m u m]
 ├── Unit: m [m·s⁻¹ * s]
 └── Unit: m [m·s⁻² * s²]
     ├── Unit: m·s⁻² [m·s⁻² * ∅]
@@ -50,7 +50,7 @@ Unit: m [m U m]
 
 ---
 
-### What is a Unit Frame?
+### Unit Frames
 
 A unit frame defines the dimensional system used by an application.
 
@@ -76,7 +76,7 @@ See the [`.picounits`](https://github.com/Bowley-Systems/PicoUnits/blob/main/.pi
 
 ---
 
-### What are `.ut` and `.uiv`?
+### .ut and .uiv
 
 Both are dimensionally aware formats: `.ut` defines custom units, while `.uiv` encodes quantities as:
 
