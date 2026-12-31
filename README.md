@@ -99,6 +99,28 @@ p: kg*m^-1*s^-2                # Defines the unit for pressure (Pascal)
 inlet_pressure: 101 k(p)  # 101 kPa using the defined unit p
 ```
 
+```py
+>>> from picounits import Parser
+
+>>> parameters = Parser.open("introduction.uiv", "introduction.ut")
+>>> parameters.info()
+introduction:.
+├── version
+│   ├── format: 0.1.2
+│   └── notes: Example usage of .uiv without .ut for introduction.py
+├── circuit
+│   ├── current_phasor: 10.000+1.000j (A)
+│   ├── current_range: [0. 3.] (A)
+│   ├── voltage_range: [ 5. 12. 24.] k(V)
+│   └── magnet_grade: [836.0 k(A_m), 1.1 (T)]
+└── coil
+    ├── axial_length: 50.000 m(m)
+    ├── outer_radius: 17.500 m(m)
+    ├── inner_radius: 6.250 m(m)
+    ├── wire_diameter: 1.250 m(m)
+    └── fill_factor: 0.700 (∅)
+```
+
 <br>
 
 See [`UnitValues`](https://github.com/Bowley-Systems/UnitValues) for overview and language specification.
