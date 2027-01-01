@@ -18,13 +18,13 @@ Thanks for downloading our PicoUnits repository `▽`ʃ♡
 
 ![Version](https://img.shields.io/badge/Version-1.1.4-006D77?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-E14F4C?style=flat-square)
-![Python  Version](https://img.shields.io/badge/Python-3.10%2B-006D77?style=flat-square)
+![Python Version](https://img.shields.io/badge/Python-3.10%2B-006D77?style=flat-square)
 ![Coverage](https://img.shields.io/badge/coverage-80%25-E14F4C?style=flat-square)
 [![PyPI Downloads](https://img.shields.io/pepy/dt/picounits?label=downloads\&style=flat-square\&color=006D77)](https://pepy.tech/projects/picounits)
 
 A dimensional runtime for Python with provenance and a typed DSL.
 
-<!-- Thanks to the dudes at python-pendulum for the code-block idea -->
+<!-- Thanks to the guys at python-pendulum for the code-block idea -->
 
 ```python
 >>> from picounits import *
@@ -56,6 +56,11 @@ Unit: m [m u m]
     └── Unit: s² [s ^ ∅]
 ```
 
+### Installation:
+```bash
+pip install PicoUnits
+```
+
 ---
 
 ### Unit Frames
@@ -77,9 +82,7 @@ dimensionless: ∅
 ```
 
 The dimensional environment is independent of the notation used to represent it. <br>
-Hence, any semantic representation can be used. 
-
-However, PicoUnits operates on a fixed set of fundamental dimensions and prefixes. <br>
+Hence, any semantic notation can be mapped onto the eight fundamental dimensions.
 
 See [`.picounits`](https://github.com/Bowley-Systems/PicoUnits/blob/main/.picounits) for implementation details.
 
@@ -87,30 +90,44 @@ See [`.picounits`](https://github.com/Bowley-Systems/PicoUnits/blob/main/.picoun
 
 ### .ut and .uiv
 
-Both are dimensionally aware formats: `.ut` defines custom units, while `.uiv` encodes quantities as:
+Both formats work together, with `.ut` defining the custom units while `.uiv` encodes qualities using those
+definitions.
 
-```
-attribute: value prefix(unit)
-```
+Within a `.ut` file, a user can encode custom notation as `symbol: construct` pairs:
 
-<br>
-
-`.ut` defines the custom units for your unit system:
 ```
 [units]
 p: kg*m^-1*s^-2                # Defines the unit for pressure (Pascal)
 ```
 
-`.uiv` defines the quantities within your unit system:
+Within a `.uiv` file, a user can encode qualities as `attribute: value prefix(unit)` entries: 
 
 ```
 [model]
 inlet_pressure: 101 k(p)  # 101 kPa using the defined unit p
 ```
 
-### Usage
+<br>
+
+See [`UnitValues`](https://github.com/Bowley-Systems/UnitValues) for the specification.
+
+### Definitions
 
 ```
+# Filename: units.ut
+
+[version]
+format: 0.1.2
+
+T:  kg*s^-2*A^-1
+V:  kg*m^2*s^-3*A^-1
+```
+
+### Parameters
+
+```
+# Filename: params.uiv
+
 [version]
 format: 0.1.2
 
@@ -118,9 +135,8 @@ format: 0.1.2
 # The current represented as a complex number
 current_phasor: 10+1j (A)
 
-current_range: [0, 3] (A)
-voltage_range: [5, 12, 24] k(kg*m^2*s^-3*A^-1)      # Voltage
-magnet_grade: [0.836, 1.10] M(A/m), (kg*s^-2*A^-1)  # H, B fields
+voltage_range: [5, 12, 24] k(V)
+magnet_grade: [0.836, 1.10] M(A/m), (T)
 
 [coil]
 axial_length: 50 m(m)
@@ -130,7 +146,8 @@ wire_diameter: 1.25 m(m)
 fill_factor: 0.7  (∅)
 ```
 
-<br>
+### Extraction
+
 
 ```py
 >>> from picounits import Parser
@@ -142,7 +159,6 @@ introduction:.
 │   └── format: 0.1.2
 ├── circuit
 │   ├── current_phasor: 10.000+1.000j (A)
-│   ├── current_range: [0. 3.] (A)
 │   ├── voltage_range: [ 5. 12. 24.] k(V)
 │   └── magnet_grade: [836.0 k(A_m), 1.1 (T)]
 └── coil
@@ -153,22 +169,10 @@ introduction:.
     └── fill_factor: 0.700 (∅)
 ```
 
-<br>
-
-See [`UnitValues`](https://github.com/Bowley-Systems/UnitValues) for language specification.
-
 ---
 
-### Installation 
- 
-To install:
+### Documentation
 
-```bash
-pip install PicoUnits
-```
-
-#### Documentation
-
-Full documentation is available in the [`docs/`](https://github.com/Bowley-Systems/PicoUnits/tree/main/docs) folder including changelog, and information for contributors.
+Full documentation is available in the [`docs/`](https://github.com/Bowley-Systems/PicoUnits/tree/main/docs) folder, including changelog, and information for contributors.
 
 ---
