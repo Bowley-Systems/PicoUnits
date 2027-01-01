@@ -19,7 +19,7 @@ Thanks for downloading our PicoUnits repository `▽`ʃ♡
 ![Version](https://img.shields.io/badge/Version-1.1.4-006D77?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-E14F4C?style=flat-square)
 ![Python Version](https://img.shields.io/badge/Python-3.10%2B-006D77?style=flat-square)
-![Coverage](https://img.shields.io/badge/coverage-80%25-E14F4C?style=flat-square)
+![Coverage](https://img.shields.io/badge/coverage-79%25-E14F4C?style=flat-square)
 [![PyPI Downloads](https://img.shields.io/pepy/dt/picounits?label=downloads\&style=flat-square\&color=006D77)](https://pepy.tech/projects/picounits)
 
 A dimensional runtime for Python with provenance and a typed DSL.
@@ -113,7 +113,9 @@ See [`UnitValues`](https://github.com/Bowley-Systems/UnitValues) for the specifi
 
 ### Definitions
 
-```
+<!-- Only is labelled as python as its the closest proxy for .ut syntax highlighting -->
+
+```py
 # Filename: units.ut
 
 [version]
@@ -125,7 +127,9 @@ V:  kg*m^2*s^-3*A^-1
 
 ### Parameters
 
-```
+<!-- Only is labelled as python as its the closest proxy for .uiv syntax highlighting -->
+
+```py
 # Filename: params.uiv
 
 [version]

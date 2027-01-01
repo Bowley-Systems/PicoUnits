@@ -45,16 +45,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### Added
 - Custom loader structures for `.uiv` parsing
 - Exposed the node attribute name within the API
-- Parser passes the file stem to the loader to use as name
+- Parser passes the file stem to the loader to use as its name
 - `.fundamental` for exposing raw dimensions for debugging
 - Implemented section and key attribute checking
 - Implemented duplicate section detection
-- Implemented errors and warning codes from UnitValues specification document
+- Implemented errors and warning codes from the UnitValues specification document
 - Updated the formatting for the `.info()` tree structure for dynamic loaders
 
 #### Changed
 - Changed the `unit_test` folder to `tests` in `/src`
-- Limited strings to quoted strings, aligning with UnitValues language specification
+- Limited strings to quoted strings, aligning with the UnitValues language specification
 
 #### Fixed
 - Enabled constants to show up in the API promises for PicoUnits
@@ -91,7 +91,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### Fixed
 - Reordered the dimensional ordering for the `.picounits` file to reflect SI/metric ordering
 - Single-unit arrays without prefixes in `.uiv` files
-- Improved the static type hinting of quantities via improving the `.pyi` implementation
+- Improved the static type hinting of quantities by improving the `.pyi` implementation
 
 #### Documentation
 - Added prefix set to `/docs` and also reformatted the `/docs` section
@@ -131,15 +131,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `__init__.py` added to test folders & main route `src/tests`.
 
 ### Changed
-- Renamed all tests files to `test_` for new testing suite.
+- Renamed all test files to `test_` for the new testing suite.
 
 #### Fixed
-- Added extra `=` for `.picounits` files as formatting fix.
+- Added an extra `=` for `.picounits` files as a formatting fix.
 
 #### Documentation
-- Updated readme to be more self-exploratory using codeblocks.
-- Cleaning via using consistent formatting across modules.
-- Removed description from some python files as they are self-exploratory.
+- Updated the README to be more self-explanatory using code blocks.
+- Cleaned up via consistent formatting across modules.
+- Removed descriptions from some Python files as they are self-explanatory.
 - Merged contributors into `docs/README.md` and removed personal tooling.
 
 ---

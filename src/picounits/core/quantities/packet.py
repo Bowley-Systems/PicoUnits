@@ -91,9 +91,10 @@ class Packet(ABC):
         factory.packet_info(self)
 
     def to(self, target: str) -> None:
-        """ Conversions packets into different packets """
-        del target
+        """ Reject unsupported unit conversions.  """
+        print(f"Error: conversion to {target!r} is not supported and will never be implemented.")
 
+        del target
         system_exit()
 
     def unit_check(self, target: Packet | Unit) -> None:
