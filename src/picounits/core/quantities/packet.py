@@ -94,7 +94,7 @@ class Packet(ABC):
         """ Conversions packets into different packets """
         del target
 
-        system_exit(0)
+        system_exit()
 
     def unit_check(self, target: Packet | Unit) -> None:
         """ Uses fundamental dimensions and exponents to check equivalent """

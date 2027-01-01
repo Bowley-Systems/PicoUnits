@@ -34,25 +34,21 @@ A dimensional runtime for Python with provenance and a typed DSL.
 100 (kg)
 
 >>> (100 * MASS).to("lbs")
-$
-
-$ python
->>> Python 3.13.5 [MSC v.1943 64 bit (AMD64)] on win32
-# Uh, Anyways
+AttributeError: 'RealPacket' object has no attribute 'to'
 
 # No Prefix Leakage
 >>> (1 * MILLI * LENGTH) * (1 * MILLI * LENGTH)
 1.0 u(m²)
 
 # Standard Dimensional Analysis
->>> initial = 10 * (LENGTH / TIME)
->>> acceleration = 10 * (LENGTH / TIME ** 2)
->>> distance = initial * (10 * TIME) + 1/2 * acceleration * (10 * TIME) **2
->>> distance
+>>> i = 10 * (LENGTH / TIME)
+>>> a = 10 * (LENGTH / TIME ** 2)
+>>> d = i * (10 * TIME) + 1/2 * a * (10 * TIME) **2
+>>> d
 600.0 (m)
 
 # Symbolic Operation Tracing
->>> distance.info()
+>>> d.info()
 Unit: m [m u m]
 ├── Unit: m [m·s⁻¹ * s]
 └── Unit: m [m·s⁻² * s²]
@@ -139,8 +135,8 @@ fill_factor: 0.7  (∅)
 ```py
 >>> from picounits import Parser
 
->>> parameters = Parser.open("introduction.uiv", "introduction.ut")
->>> parameters.info()
+>>> p = Parser.open("params.uiv", "units.ut")
+>>> p.info()
 introduction:.
 ├── version
 │   └── format: 0.1.2
