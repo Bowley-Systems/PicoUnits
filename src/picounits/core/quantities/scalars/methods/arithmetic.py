@@ -14,6 +14,7 @@ from picounits.core.quantities.factory import Factory, Operation
 
 
 @Factory.reallocate("__add__")
+@Factory.chain(Operation.UNION)
 def add_logic(q1: Packet, q2: Packet) -> Packet:
     """ Defines the logic for adding two packets """
 
@@ -26,6 +27,7 @@ def add_logic(q1: Packet, q2: Packet) -> Packet:
 
 
 @Factory.reallocate("__sub__")
+@Factory.chain(Operation.UNION)
 def sub_logic(q1: Packet, q2: Packet) -> Packet:
     """ Defines the logic for adding subtracting two packets """
 
@@ -38,6 +40,7 @@ def sub_logic(q1: Packet, q2: Packet) -> Packet:
 
 
 @Factory.reallocate("__mod__")
+@Factory.chain(Operation.UNION)
 def modulo_logic(q1: Packet, q2: Packet) -> Packet:
     """ Defines the logic for modulo (q2 % q1) """
 

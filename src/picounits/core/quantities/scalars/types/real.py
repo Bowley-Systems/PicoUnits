@@ -1,10 +1,5 @@
-"""
-Filename: real.py
+""" Filename: real.py """
 
-Description:
-    Defines the Real Packet Class which is
-    comprised of a Value, Unit and prefixScale.
-"""
 
 from math import log10, ceil, trunc, floor
 from typing import Any

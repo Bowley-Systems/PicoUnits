@@ -5,8 +5,6 @@ Description:
     Defines the Quantity Factory Class, acts
     as a type caster for quantities within
     the agnostic functional endpoint methods.
-    
-    It also allows for operation chain analysis.
 """
 
 from __future__ import annotations
@@ -109,15 +107,14 @@ class Factory:
             def wrapper(q1: Packet, q2: Packet) -> Packet:
                 # Extracts the pre-operation state from metadata
                 primary, secondary = q1.meta, q2.meta
-
                 # Runs the wrapped function & applies state
                 result = func(q1, q2)
                 result.meta = PacketNode(
-                    result.unit, 
-                    q1.unit, 
-                    q2.unit, 
-                    operation, 
-                    primary, 
+                    result.unit,
+                    q1.unit,
+                    q2.unit,
+                    operation,
+                    primary,
                     secondary
                 )
 
@@ -129,6 +126,10 @@ class Factory:
     @classmethod
     def packet_info(cls, node: Packet | PacketNode, prefix: str = "", is_last: bool = True) -> None:
         """ Prints the node information in a structured tree """
+
+        if node is None:
+            # Encase the packet or nodal packet is empty
+            return
 
         # Choose the branch connector & extension
         connector = "└── " if is_last else "├── "
@@ -144,7 +145,9 @@ class Factory:
 
         # Formats the operator and prints the node
         op_str = "[Base Unit]"
+
         if node.operation:
+            # Prints the nodal operation for the packet
             op_str = f"[{node.argumentA} {node.operation} {node.argumentB}]"
 
         print(f"{prefix}{connector}Unit: {node.result} {op_str}")
@@ -163,6 +166,7 @@ class Operation(Enum):
     DIVIDED         = "/"
     MULTIPLICATION  = "*"
     POWER           = "^"
+    UNION           = "u"
 
     def __repr__(self) -> str: return self.value
     def __str__(self) -> str: return self.value

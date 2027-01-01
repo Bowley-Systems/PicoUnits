@@ -1,11 +1,4 @@
-"""
-Filename: vectors.py
-
-Description:
-    Defines the semi-abstract VectorPacket Class
-    which is defines arithmetic routing for vector
-    but not representation or prefix scaling
-"""
+""" Filename: vectors.py """
 
 from abc import ABC
 from typing import Any, Generator
@@ -25,8 +18,7 @@ class VectorPacket(Packet, ABC):
     An Abstract Vector Packet: A prefix, value (Any Vector) and Unit
 
     NOTE: 
-    Representation, prefix scaling, comparison, validation
-    are not implemented in this base case.
+    Representation, prefix scaling, comparison, validation are not implemented in this base case.
     """
     @property
     def unit_vector(self) -> Packet:   # pragma: no cover
@@ -183,9 +175,7 @@ class VectorPacket(Packet, ABC):
         return Factory.create(self.value[index], self.unit)
 
     def __setitem__(self, index: int | slice, other: Any) -> None:
-        """ 
-        Allows item assignment like packet[0] = value 
-        """
+        """  Allows item assignment like packet[0] = value  """
         if isinstance(other, Packet):
             if not isinstance(other.value, complex):
                 self.unit_check(other)

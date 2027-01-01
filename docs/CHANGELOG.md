@@ -45,16 +45,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### Added
 - Custom loader structures for `.uiv` parsing
 - Exposed the node attribute name within the API
-- Parser passes the file stem to the loader to use as name
+- Parser passes the file stem to the loader to use as its name
 - `.fundamental` for exposing raw dimensions for debugging
 - Implemented section and key attribute checking
 - Implemented duplicate section detection
-- Implemented errors and warning codes from UnitValues specification document
+- Implemented errors and warning codes from the UnitValues specification document
 - Updated the formatting for the `.info()` tree structure for dynamic loaders
 
 #### Changed
 - Changed the `unit_test` folder to `tests` in `/src`
-- Limited strings to quoted strings, aligning with UnitValues language specification
+- Limited strings to quoted strings, aligning with the UnitValues language specification
 
 #### Fixed
 - Enabled constants to show up in the API promises for PicoUnits
@@ -91,7 +91,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### Fixed
 - Reordered the dimensional ordering for the `.picounits` file to reflect SI/metric ordering
 - Single-unit arrays without prefixes in `.uiv` files
-- Improved the static type hinting of quantities via improving the `.pyi` implementation
+- Improved the static type hinting of quantities by improving the `.pyi` implementation
 
 #### Documentation
 - Added prefix set to `/docs` and also reformatted the `/docs` section
@@ -115,5 +115,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Fixed
 - Fixed dynamic loader indexation of arrays within the tree for `.info()` of `.uiv` files
+
+---
+
+### [1.1.2-1.1.4] - 2027-01-04
+
+### Added
+- Joke function `.to` in packets to do system exit
+- No `[No Operational History]` for new qualities when using `.info`.
+- Union operation for dimensional tracing `.info`.
+- Union operation added to `sub/add` & `mod` branches.
+- Depth Truncation after 4 deep with `[Truncated: Max Depth]`.
+- Dynamic loader prints strings based on terminal size.
+- New testing suite abstraction with automatic lookup.
+- `__init__.py` added to test folders & main route `src/tests`.
+
+### Changed
+- Renamed all test files to `test_` for the new testing suite.
+
+#### Fixed
+- Added an extra `=` for `.picounits` files as a formatting fix.
+
+#### Documentation
+- Updated the README to be more self-explanatory using code blocks.
+- Cleaned up via consistent formatting across modules.
+- Removed descriptions from some Python files as they are self-explanatory.
+- Merged contributors into `docs/README.md` and removed personal tooling.
 
 ---

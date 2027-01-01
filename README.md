@@ -2,80 +2,68 @@
 #006d77ff -> deep, muted teal-green 
 #d92c2aff -> bold, warm crimson-red 
 
-Hello,
-PicoUnits only exists because I got annoyed by the 
-uncertainty of other unit systems and I wanted a 
-language that can encode parameters into it (UnitValues).
-
-I think the final result here is quite reasonable for 
-that initial problem. I hope you enjoy using PicoUnits.
-
-William Bowley, 
-20th August, 2026
-
-P.S: Thanks for downloading our PicoUnits repository `▽`ʃ♡
+Thanks for downloading our PicoUnits repository `▽`ʃ♡
+- William Bowley (2027/01/01)
 -->
 
 <p align="center">
   <img 
     src="https://raw.githubusercontent.com/Bowley-Systems/PicoUnits/refs/heads/main/media/logo.png" 
-    alt="PicoUnits logo" 
-    width="100%" 
-    style="max-width:100%; display:block;"
+    alt="PicoUnits" 
+    width="700"
   >
 </p>
 
-<p align="center">
-    <strong>Define the type. Define the variable. Execute.</strong>
-    <br>
-    Automate physical meaning throughout your pipeline.
-</p>
+<br>
 
-
-### Overview
-
-![Version](https://img.shields.io/badge/Version-1.1.3-006D77?style=flat-square)
+![Version](https://img.shields.io/badge/Version-1.1.4-006D77?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-E14F4C?style=flat-square)
-![Python  Version](https://img.shields.io/badge/Python-3.10%2B-006D77?style=flat-square)
-![Coverage](https://img.shields.io/badge/coverage-80%25-E14F4C?style=flat-square)
+![Python Version](https://img.shields.io/badge/Python-3.10%2B-006D77?style=flat-square)
+![Coverage](https://img.shields.io/badge/coverage-79%25-E14F4C?style=flat-square)
 [![PyPI Downloads](https://img.shields.io/pepy/dt/picounits?label=downloads\&style=flat-square\&color=006D77)](https://pepy.tech/projects/picounits)
 
-<b>Picounits</b> is a dynamic runtime typing system for numerical dimensional quantities. 
-It provides a consistent type system for expressing dimensional quantities throughout your pipeline.
+A dimensional runtime for Python with provenance and a typed DSL.
 
-### Features
+<!-- Thanks to the guys at python-pendulum for the code-block idea -->
 
+```python
+>>> from picounits import *
+
+# Qualities Without Conversion
+>>> 100 * MASS
+100 (kg)
+
+>>> (100 * MASS).to("lbs")
+AttributeError: 'RealPacket' object has no attribute 'to'
+
+# No Prefix Leakage
+>>> (1 * MILLI * LENGTH) * (1 * MILLI * LENGTH)
+1.0 u(m²)
+
+# Standard Dimensional Analysis
+>>> i = 10 * (LENGTH / TIME)
+>>> a = 10 * (LENGTH / TIME ** 2)
+>>> d = i * (10 * TIME) + 1/2 * a * (10 * TIME) **2
+>>> d
+600.0 (m)
+
+# Symbolic Operation Tracing
+>>> d.info()
+Unit: m [m u m]
+├── Unit: m [m·s⁻¹ * s]
+└── Unit: m [m·s⁻² * s²]
+    ├── Unit: m·s⁻² [m·s⁻² * ∅]
+    └── Unit: s² [s ^ ∅]
 ```
-- Configurable `unit frames` with custom symbols and dimension ordering.
-- Parses `UnitValues` language formats: unit types (`.ut`) and unit-informed values (`.uiv`).
-- Numerical support for real, complex, and vector quantities with type-specific operations.
-- Traces quantity construction and dimensional operations performed on quantities.
-- Type checking at functional boundaries, defined by the user.
+
+### Installation:
+```bash
+pip install PicoUnits
 ```
 
 ---
 
-### Why convert at all?
-
-<b>Picounits</b> reduces complexity by reducing the set of units to one canonical set defined by the user.
-
-<strong>It does not attempt to answer:</strong>
-
-How might one convert between systems at a boundary?
-```
-3 feet → 0.9144... metre (1/3.280839895...?) 
-↺ Each iteration
-```
-
-<b>Picounits</b> follows this principle:
-
-```
-Define unit frame → Define derived units → Work within it, not outside it.
-```
-
----
-
-### What is a Unit Frame?
+### Unit Frames
 
 A unit frame defines the dimensional system used by an application.
 
@@ -93,31 +81,26 @@ luminosity: cd
 dimensionless: ∅
 ```
 
-The dimensional environment is independent of the notation used to represent it. 
-Hence, any semantic representation can be used. 
+The dimensional environment is independent of the notation used to represent it. <br>
+Hence, any semantic notation can be mapped onto the eight fundamental dimensions.
 
-However, PicoUnits operates on a fixed set of fundamental dimensions and prefixes. <br>
-See the [`.picounits`](https://github.com/Bowley-Systems/PicoUnits/blob/main/.picounits) file for implementation details.
+See [`.picounits`](https://github.com/Bowley-Systems/PicoUnits/blob/main/.picounits) for implementation details.
 
 ---
 
-### What are `.ut` and `.uiv`?
+### .ut and .uiv
 
-Both are dimensionally aware formats: `.ut` defines custom units, while `.uiv` encodes quantities as:
+Both formats work together, with `.ut` defining the custom units while `.uiv` encodes qualities using those
+definitions.
 
-```
-attribute: value prefix(unit)
-```
+Within a `.ut` file, a user can encode custom notation as `symbol: construct` pairs:
 
-<br>
-
-`.ut` defines the custom units for your unit system:
 ```
 [units]
 p: kg*m^-1*s^-2                # Defines the unit for pressure (Pascal)
 ```
 
-`.uiv` defines the quantities within your unit system:
+Within a `.uiv` file, a user can encode qualities as `attribute: value prefix(unit)` entries: 
 
 ```
 [model]
@@ -126,42 +109,72 @@ inlet_pressure: 101 k(p)  # 101 kPa using the defined unit p
 
 <br>
 
-See [`UnitValues`](https://github.com/Bowley-Systems/UnitValues) for overview and language specification.
+See [`UnitValues`](https://github.com/Bowley-Systems/UnitValues) for the specification.
 
----
+### Definitions
 
-### Quick Start
-
-A step-by-step introduction is available in [`tutorial/`](https://github.com/Bowley-Systems/PicoUnits/tree/main/tutorial). <br>
+<!-- Only is labelled as python as its the closest proxy for .ut syntax highlighting -->
 
 ```py
-from picounits import Q, expects, VOLTAGE, CURRENT, RESISTANCE
- 
-@expects(VOLTAGE)
-def ohm_law(i: Q, r: Q) -> Q:
-  return i * r
- 
-# Correct Usage
-myVar = ohm_law(10 * CURRENT, 5 * RESISTANCE) 
-# > Output: 50.0 (kg·m²·s⁻³·A⁻¹)
+# Filename: units.ut
 
-# Incorrect Usage
-myVar = ohm_law(10 * CURRENT, 5 * VOLTAGE)
-# > DimensionError: 'ohm_law' returned kg·m²·s⁻³, expected kg·m²·s⁻³·A⁻¹
+[version]
+format: 0.1.2
+
+T:  kg*s^-2*A^-1
+V:  kg*m^2*s^-3*A^-1
+```
+
+### Parameters
+
+<!-- Only is labelled as python as its the closest proxy for .uiv syntax highlighting -->
+
+```py
+# Filename: params.uiv
+
+[version]
+format: 0.1.2
+
+[circuit]
+# The current represented as a complex number
+current_phasor: 10+1j (A)
+
+voltage_range: [5, 12, 24] k(V)
+magnet_grade: [0.836, 1.10] M(A/m), (T)
+
+[coil]
+axial_length: 50 m(m)
+outer_radius: 17.5 m(m)
+inner_radius: 6.25 m(m)
+wire_diameter: 1.25 m(m)
+fill_factor: 0.7  (∅)
+```
+
+### Extraction
+
+
+```py
+>>> from picounits import Parser
+
+>>> p = Parser.open("params.uiv", "units.ut")
+>>> p.info()
+introduction:.
+├── version
+│   └── format: 0.1.2
+├── circuit
+│   ├── current_phasor: 10.000+1.000j (A)
+│   ├── voltage_range: [ 5. 12. 24.] k(V)
+│   └── magnet_grade: [836.0 k(A_m), 1.1 (T)]
+└── coil
+    ├── axial_length: 50.000 m(m)
+    ├── outer_radius: 17.500 m(m)
+    ├── inner_radius: 6.250 m(m)
+    ├── wire_diameter: 1.250 m(m)
+    └── fill_factor: 0.700 (∅)
 ```
 
 ---
 
-### Installation 
- 
-To install:
+### Documentation
 
-```bash
-pip install PicoUnits
-```
-
-#### Documentation
-
-Full documentation is available in the [`docs/`](https://github.com/Bowley-Systems/PicoUnits/tree/main/docs) folder including API reference, changelog, and contributors.
-
----
+Full documentation is available in the [`docs/`](https://github.com/Bowley-Systems/PicoUnits/tree/main/docs) folder, including changelog, and information for contributors.

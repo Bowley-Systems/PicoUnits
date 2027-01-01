@@ -1,18 +1,20 @@
 # pylint: skip-file
-# picounits\configuration\picounits.py
+""" Filename: picounits.py """
 
 
 # PicoUnits Descriptions
 PICOUNITS_DESCRIPTION = "A Dynamic Runtime Type System for Dimensional Numerical Quantities."
 
+
 # Picounits generate command description & help
 GENERATE_HELP = "Creates a default SI metric .picounits config file in the current directory."
 GENERATE_DESCRIPTION = "Generate a ready-to-use .picounits file with SI metric symbols and ordering."
 
+
 # Default configuration file structure
 DEFAULT_CONFIG = (
 """
-# ==============================================================
+# ================================================================
 # PicoUnits project configuration
 #
 # Drop this file or run `picounits generate` in your project root.
@@ -21,7 +23,7 @@ DEFAULT_CONFIG = (
 #   PicoUnits uses a fixed set of fundamental dimensions.
 #   Dimensions cannot be added or removed, but their symbols and
 #   ordering may be customized.
-# ==============================================================
+# ================================================================
 
 [version]
 format: 0.1.0
@@ -51,6 +53,8 @@ DIMENSIONLESS: 7
 [numerical]
 # Limits for numeric representation.
 significant_figures: 3
+
+# ================================================================
 """.lstrip()
 )
 
@@ -78,6 +82,7 @@ DEFAULT_ORDER = {
     "LUMINOSITY":       6,
     "DIMENSIONLESS":    7,
 }
+
 
 # Numerical constants
 DEFAULT_SIGNIFICANT_FIGURES = 3

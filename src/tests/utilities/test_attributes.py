@@ -1,5 +1,5 @@
 # pylint: skip-file
-""" Filename: attributes.py """
+""" Filename: test_attributes.py """
 
 import unittest
 

@@ -1,11 +1,4 @@
-"""
-Filename: scalar.py
-
-Description:
-    Defines the semi-abstract ScalarPacket Class
-    which is defines arithmetic routing for scalars
-    but not representation or prefix scaling
-"""
+""" Filename: scalar.py """
 
 from typing import Any
 from abc import ABC
@@ -24,8 +17,7 @@ class ScalarPacket(Packet, ABC):
     An Abstract Scalar Packet: A prefix, value (Any Scalar) and Unit
 
     NOTE:
-    Representation, prefix scaling, comparison, validation
-    are not implemented in this base case.
+    Representation, prefix scaling, comparison, validation are not implemented in this base case.
     """
     def sqrt(self) -> Packet:   # pragma: no cover
         """ Defines the behavior for taking the square root of a scalar """

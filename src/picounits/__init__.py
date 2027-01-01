@@ -1,5 +1,5 @@
 # pylint: skip-file
-# picounits/__init__.py
+""" src/picounits/__init__.py """
 
 from picounits.extensions.parser import Parser, resolve_derived
 from picounits.extensions.loader import DynamicLoader
@@ -45,7 +45,7 @@ __all__ = [
     "q",
     "expects",
     "inject_unit_frame",
-    "ResolveDerived"
+    "resolve_derived",
     
     # Scales
     "GIGA", "giga",

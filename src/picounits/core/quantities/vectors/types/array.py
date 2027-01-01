@@ -1,10 +1,4 @@
-"""
-Filename: array.py
-
-Description:
-    Defines the Array Packet Class which is
-    comprised of a Value, Unit and prefixScale.
-"""
+""" Filename: array.py """
 
 
 from __future__ import annotations

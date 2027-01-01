@@ -1,11 +1,13 @@
+# pyproject.toml
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
 name = "PicoUnits"
-version = "1.1.3"
-description = "A Dynamic Runtime Type System for Dimensional Numerical Quantities."
+version = "1.1.4"
+description = "A Dimensional Runtime For Python With Provenance."
 
 readme = "README.md"
 requires-python = ">=3.10"
@@ -13,10 +15,10 @@ license = { file = "LICENSE" }
 keywords = ["units", "si", "minimal", "physics", "error-checking"]
 
 authors = [
-  { name = "William Bowley", email = "wgrantbowley@gmail.com" },
+  { name = "William Bowley", email = "wgrantbowley@gmail.com" }
 ]
 maintainers = [
-  { name = "William Bowley", email = "wgrantbowley@gmail.com" },
+  { name = "William Bowley", email = "wgrantbowley@gmail.com" }
 ]
 
 dependencies = ["numpy"]

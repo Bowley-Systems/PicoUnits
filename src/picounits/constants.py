@@ -1,19 +1,11 @@
-"""
-Filename: constants.py
-
-Description:
-    Defines semantic physical quantities and their
-    dimensional relationships in picounits.
-"""
+""" Filename: constants.py """
 
 from picounits.core.unit import Unit
 from picounits.core.dimensions import FBase, Dimension
 from picounits.core.scales import PrefixScale
 
 
-# =============== Predefined scales for quantities ===============
-
-
+# Predefined scales for quantities
 GIGA                    = PrefixScale.GIGA
 giga                    = GIGA
 
@@ -39,9 +31,7 @@ PICO                    = PrefixScale.PICO
 pico                    = PICO
 
 
-# =============== Fundamental dimensions ===============
-
-
+# Fundamental dimensions
 TIME                    = Unit(Dimension(base=FBase.TIME))
 time                    = TIME
 
@@ -70,9 +60,7 @@ NULLSET                 = DIMENSIONLESS
 nullset                 = NULLSET
 
 
-# =============== Geometric quantities ===============
-
-
+# Geometric quantities
 AREA                    = LENGTH ** 2
 area                    = AREA
 
@@ -80,9 +68,7 @@ VOLUME                  = LENGTH ** 3
 volume                  = VOLUME
 
 
-# =============== Kinematics ===============
-
-
+# Kinematics
 DISPLACEMENT            = LENGTH
 displacement            = DISPLACEMENT
 
@@ -114,9 +100,7 @@ PHASE                   = DIMENSIONLESS
 phase                   = PHASE
 
 
-# =============== Classical mechanics ===============
-
-
+# Classical mechanics
 FORCE                   = MASS * LENGTH / TIME ** 2
 force                   = FORCE
 
@@ -145,9 +129,7 @@ WEIGHT                  = FORCE
 weight                  = WEIGHT
 
 
-# =============== Thermodynamics ===============
-
-
+# Thermodynamics
 ENTROPY                     = ENERGY / TEMPERATURE
 entropy                     = ENTROPY
 
@@ -173,9 +155,7 @@ DIFFUSIVITY                 = LENGTH**2 * TIME**-1
 diffusivity                 = DIFFUSIVITY
 
 
-# =============== Electromagnetism ===============
-
-
+# Electromagnetism
 CHARGE                  = CURRENT * TIME
 charge                  = CHARGE
 
@@ -222,9 +202,7 @@ CONDUCTIVITY            = MASS ** -1 * LENGTH ** -3 * TIME ** 3 * CURRENT ** 2
 conductivity            = CONDUCTIVITY
 
 
-# =============== Waves & radiation ===============
-
-
+# Waves & radiation
 INTENSITY               = POWER / AREA
 intensity               = INTENSITY
 
@@ -235,9 +213,7 @@ RADIANT_FLUX            = POWER
 radiant_flux            = RADIANT_FLUX
 
 
-# =============== Dimensionless semantic quantities ===============
-
-
+# Dimensionless semantic quantities
 STRAIN                  = DIMENSIONLESS
 strain                  = STRAIN
 
@@ -252,5 +228,3 @@ coefficient             = COEFFICIENT
 
 PROBABILITY             = DIMENSIONLESS
 probability             = PROBABILITY
-
-# =================================================

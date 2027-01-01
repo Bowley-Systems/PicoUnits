@@ -9,6 +9,7 @@ Description:
 
 from __future__ import annotations
 
+from sys import exit as system_exit
 from typing import Any, Optional
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, InitVar
@@ -25,7 +26,6 @@ class Packet(ABC):
     An Abstract Physical Packet: A Prefix, Value and Unit
 
     NOTE: 
-    Prefix is init-only (InitVar)
     All packets, normalize value to BASE unit during init
     """
     value: Any
@@ -83,7 +83,19 @@ class Packet(ABC):
         # Uses lazy import to avoid circular import between self & factory
         factory = import_factory("Packet.info")
 
+        if self.meta is None:
+            # Prints empty nodal structure
+            print(f"Unit: {self.unit} | [No Operational History]")
+            return
+
         factory.packet_info(self)
+
+    def to(self, target: str) -> None:
+        """ Reject unsupported unit conversions.  """
+        print(f"Error: conversion to {target!r} is not supported and will never be implemented.")
+
+        del target
+        system_exit()
 
     def unit_check(self, target: Packet | Unit) -> None:
         """ Uses fundamental dimensions and exponents to check equivalent """

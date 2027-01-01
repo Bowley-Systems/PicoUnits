@@ -1,11 +1,5 @@
-"""
-Filename: cli.py
-
-Description:
-    Simple command line tool to generate the 
-    '.picounits' automatically to working
-    directories.
-"""
+# pylint: disable=line-too-long
+""" Filename: cli.py """
 
 from __future__ import annotations
 
@@ -15,7 +9,6 @@ from pathlib import Path
 from picounits.configuration.picounits import GENERATE_HELP, GENERATE_DESCRIPTION
 from picounits.configuration.picounits import PICOUNITS_DESCRIPTION, DEFAULT_CONFIG
 
-# pylint: disable=line-too-long
 
 def generate(args: argparse.Namespace | None = None) -> None:
     """ Generates the '.picounits' file in working directories """

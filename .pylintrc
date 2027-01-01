@@ -1,7 +1,7 @@
 # .pylintrc
 
 [MESSAGES CONTROL]
-disable = 
+disable =
     unknown-option-value,       # Suppresses warnings about unknown pylint options in config
     C0415,                      # import-outside-toplevel - Import used outside module top-level
     W0718,                      # broad-exception-caught - Catching too general exception (Exception)
@@ -17,13 +17,12 @@ disable =
     R0903,                      # too-few-public-methods - Too few public methods (<2)
     R0904,                      # too-many-public-methods - Too many public methods (>20)
     R0912,                      # too-many-branches - Too many branches (>12)
-
+    E0611,                      # No-name-in-module
 
 [MASTER]
-ignore-paths=
+ignore-paths =
     ^.*\.pyi$,                  # Ignore Python stub files
     examples/introduction\.py$  # Ignore this specific example file
 
-
 [FORMAT]
-max-line-length=100             # Maximum number of characters on a single line
+max-line-length = 100           # Maximum number of characters on a single line

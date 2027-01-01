@@ -1,11 +1,4 @@
-"""
-Filename: lazy_imports.py
-
-Description:
-    This file defines a generic lazy import
-    helper function and a specific import for
-    factory as its the main lazy import.
-"""
+""" Filename: lazy_imports.py """
 
 from typing import Any
 from functools import lru_cache
