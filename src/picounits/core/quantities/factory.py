@@ -127,6 +127,10 @@ class Factory:
     def packet_info(cls, node: Packet | PacketNode, prefix: str = "", is_last: bool = True) -> None:
         """ Prints the node information in a structured tree """
 
+        if node is None:
+            # Encase the packet or nodal packet is empty
+            return
+
         # Choose the branch connector & extension
         connector = "└── " if is_last else "├── "
         extension = "    " if is_last else "│   "
@@ -143,6 +147,7 @@ class Factory:
         op_str = "[Base Unit]"
 
         if node.operation:
+            # Prints the nodal operation for the packet
             op_str = f"[{node.argumentA} {node.operation} {node.argumentB}]"
 
         print(f"{prefix}{connector}Unit: {node.result} {op_str}")

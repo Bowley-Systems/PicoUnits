@@ -121,6 +121,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### [1.1.2-1.1.4] - 2027-01-04
 
 ### Added
+- No `[No Operational History]` for new qualities when using `.info`.
 - Union operation for dimensional tracing `.info`.
 - Union operation added to `sub/add` & `mod` branches.
 - Depth Truncation after 4 deep with `[Truncated: Max Depth]`.

@@ -82,6 +82,11 @@ class Packet(ABC):
         # Uses lazy import to avoid circular import between self & factory
         factory = import_factory("Packet.info")
 
+        if self.meta is None:
+            # Prints empty nodal structure
+            print(f"Unit: {self.unit} | [No Operational History]")
+            return
+
         factory.packet_info(self)
 
     def unit_check(self, target: Packet | Unit) -> None:
