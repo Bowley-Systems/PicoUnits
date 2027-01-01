@@ -1,6 +1,6 @@
 # pylint: disable=line-too-long
 """
-Filename: config.py
+Filename: management.py
 
 Description:
     Automatically finds and loads .picounits

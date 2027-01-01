@@ -1,11 +1,4 @@
-"""
-Filename: scalar.py
-
-Description:
-    Defines the semi-abstract ScalarPacket Class
-    which is defines arithmetic routing for scalars
-    but not representation or prefix scaling
-"""
+""" Filename: scalar.py """
 
 from typing import Any
 from abc import ABC
