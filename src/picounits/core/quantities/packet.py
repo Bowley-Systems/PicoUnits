@@ -9,6 +9,7 @@ Description:
 
 from __future__ import annotations
 
+from sys import exit as system_exit
 from typing import Any, Optional
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, InitVar
@@ -88,6 +89,12 @@ class Packet(ABC):
             return
 
         factory.packet_info(self)
+
+    def to(self, target: str) -> None:
+        """ Conversions packets into different packets """
+        del target
+
+        system_exit(0)
 
     def unit_check(self, target: Packet | Unit) -> None:
         """ Uses fundamental dimensions and exponents to check equivalent """

@@ -33,8 +33,12 @@ A dimensional runtime for Python with provenance and a typed DSL.
 >>> 100 * MASS
 100 (kg)
 
->>> (100 * MASS).to(lbs)
-AttributeError: 'RealPacket' object has no attribute 'to'
+>>> (100 * MASS).to("lbs")
+$
+
+$ python
+>>> Python 3.13.5 [MSC v.1943 64 bit (AMD64)] on win32
+# Uh, Anyways
 
 # No Prefix Leakage
 >>> (1 * MILLI * LENGTH) * (1 * MILLI * LENGTH)
