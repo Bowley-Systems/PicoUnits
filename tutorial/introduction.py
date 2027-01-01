@@ -258,7 +258,7 @@ output = Example.calculate_vel(time)
 
 print(f"Output of MyClass.calculate_vel(time): {output} @ {time}")
 print('-' * 65)
-print("[NOTE]: Review the implementation for this example: Line 185-222")
+print("[NOTE]: Review the implementation for this example: Line 226-257")
 
 print("\n" + "=" * 30)
 print("Tutorial Complete!")
