@@ -29,8 +29,16 @@ A dimensional runtime for Python with provenance and a typed DSL.
 ```python
 >>> from picounits import *
 
+# Qualities Without Conversion
 >>> 100 * MASS
-100.0 (kg)
+100 (kg)
+
+>>> (100 * MASS).to(lbs)
+AttributeError: 'RealPacket' object has no attribute 'to'
+
+# No Prefix Leakage
+>>> (1 * MILLI * LENGTH) * (1 * MILLI * LENGTH)
+1.0 u(m²)
 
 # Standard Dimensional Analysis
 >>> initial = 10 * (LENGTH / TIME)
